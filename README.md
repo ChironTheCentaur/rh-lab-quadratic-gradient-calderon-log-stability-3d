@@ -10,7 +10,7 @@ simultaneously recovering all six entries of the symmetric `3 × 3` matrix `A(x)
 2. **`quadratic_gradient_small_data_solvability_3d` (Proposition F)**: Small-data forward solvability — there exists `ρ₁ > 0` such that every `(A, q) ∈ 𝒞(a, M)` and every entire harmonic `v` with `‖v‖_{C³(Q̄)} ≤ ρ₁` admits a `C²(Q̄)` solution `u` with `‖u - v‖_X ≤ r₀`.
 3. **`quadratic_gradient_class_nonvacuity_witness_3d`**: Explicit non-vacuity witness in `𝒞(a, M)` with both `q ≠ 0` and `A 0 0 ≠ 0`.
 
-> **Scope notes:** Coefficients are `C²` supported in `[a, π - a]³` with `‖Δ f‖_{L²} ≤ M`; Dirichlet data are restrictions of entire harmonic `v` measured in `C³(Q̄)`; `QGDataClose` quantifies over all pairs of small `C²(Q̄)` solutions (existence is certified by Theorem 2, while uniqueness of small solutions is not formalized here); `C` is explicit while `δ₀ > 0` is existential.
+> **Scope notes:** Coefficients are `C²` supported in `[a, π - a]³` with `‖Δ f‖_{L²} ≤ M`; Dirichlet data are restrictions of entire harmonic `v` measured in `C³(Q̄)`; `QGDataClose` quantifies over all pairs of small `C²(Q̄)` solutions in the weighted Wiener-sine `r₀`-ball (small-data existence is certified by Theorem 2; small-solution uniqueness `QuadGradUnique3D` and distinct-pair `QGDataClose` non-vacuity `QuadGradWitness3D` are formalized in follow-up modules outside this 13-module snapshot); in `Palomar/Challenge.lean`, `C > 0` and `0 < δ₀ < 1` are existentially quantified uniformly over `𝒞(a, M)` (with explicit proof witness `C = 144 κ² √(1 + 4 M²)` in `QuadGradAssembly3D`).
 
 ## Verification
 
