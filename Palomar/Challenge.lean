@@ -16,13 +16,13 @@ namespace QuadGradCalderon3DChallenge
 abbrev R3 := Fin 3 → ℝ
 
 /-- The open cube `Q = (0, π)³`. -/
-def cubeQ : Set R3 := Set.pi univ fun _ => Ioo 0 π
+noncomputable def cubeQ : Set R3 := Set.pi univ fun _ => Ioo 0 π
 
 /-- The closed cube `Q̄ = [0, π]³`. -/
-def cubeQc : Set R3 := Set.pi univ fun _ => Icc 0 π
+noncomputable def cubeQc : Set R3 := Set.pi univ fun _ => Icc 0 π
 
 /-- The interior cube `K = [a, π - a]³` carrying the coefficients. -/
-def cubeK (a : ℝ) : Set R3 := Set.pi univ fun _ => Icc a (π - a)
+noncomputable def cubeK (a : ℝ) : Set R3 := Set.pi univ fun _ => Icc a (π - a)
 
 /-- Partial derivative `∂ᵢ f`. -/
 noncomputable def pd (i : Fin 3) (f : R3 → ℝ) (x : R3) : ℝ := fderiv ℝ f x (Pi.single i 1)
