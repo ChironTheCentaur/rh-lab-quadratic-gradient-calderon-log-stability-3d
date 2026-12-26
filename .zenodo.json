@@ -1,0 +1,19 @@
+{
+  "title": "3D Quadratic-Gradient Semilinear Elliptic Calderon Logarithmic Stability (Lean 4.36.0)",
+  "upload_type": "software",
+  "description": "Standalone 13-module Lean 4.36.0 + Mathlib formalization of O((log(1/delta))^(-2)) joint L^2 stability for simultaneous recovery of symmetric matrix A(x) and potential q(x) in -Delta u + <A(x) grad u, grad u> + q(x) u^2 = 0 on (0, pi)^3, plus small-data forward solvability.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Calderon problem",
+    "semilinear elliptic PDE",
+    "quadratic gradient",
+    "logarithmic stability",
+    "inverse problems"
+  ]
+}

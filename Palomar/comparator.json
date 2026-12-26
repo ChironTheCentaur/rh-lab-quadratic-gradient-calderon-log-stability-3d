@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "QuadGradCalderon3DChallenge.quadratic_gradient_calderon_log_stability_3d",
+    "QuadGradCalderon3DChallenge.quadratic_gradient_small_data_solvability_3d",
+    "QuadGradCalderon3DChallenge.quadratic_gradient_class_nonvacuity_witness_3d"
+  ],
+  "definition_names": [
+    "QuadGradCalderon3DChallenge.R3",
+    "QuadGradCalderon3DChallenge.cubeQ",
+    "QuadGradCalderon3DChallenge.cubeQc",
+    "QuadGradCalderon3DChallenge.cubeK",
+    "QuadGradCalderon3DChallenge.pd",
+    "QuadGradCalderon3DChallenge.pdW",
+    "QuadGradCalderon3DChallenge.lap",
+    "QuadGradCalderon3DChallenge.lapW",
+    "QuadGradCalderon3DChallenge.EntryOK",
+    "QuadGradCalderon3DChallenge.QGClass",
+    "QuadGradCalderon3DChallenge.bForm",
+    "QuadGradCalderon3DChallenge.IsEntireHarmonic",
+    "QuadGradCalderon3DChallenge.C3Le",
+    "QuadGradCalderon3DChallenge.sineCoeff",
+    "QuadGradCalderon3DChallenge.kNorm",
+    "QuadGradCalderon3DChallenge.XNormLe",
+    "QuadGradCalderon3DChallenge.IsSmallSol",
+    "QuadGradCalderon3DChallenge.faceSq",
+    "QuadGradCalderon3DChallenge.QGDataClose",
+    "QuadGradCalderon3DChallenge.coeffL2Diff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 3D Quadratic-Gradient Semilinear Elliptic Calderon Logarithmic Stability
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization of quantitative logarithmic L^2 stability (O((log(1/delta))^(-2))) for simultaneous recovery of all six entries of a symmetric 3x3 matrix coefficient A(x) and scalar potential q(x) in the 3D quadratic-gradient semilinear elliptic PDE (-Delta u + <A(x) grad u, grad u> + q(x) u^2 = 0) on the cube Q = (0, pi)^3 from small-data boundary Neumann L^2(dQ) measurements, together with small-data forward C^2(Qbar) solvability (Proposition F) and a non-vacuous class witness.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.AP
+  msc2020:
+  - 35R30
+  - 35J61
+  - 35J62
+sources:
+- title: Partial data inverse problems for semilinear elliptic equations with gradient nonlinearities
+  authors:
+  - Katsiaryna Krupchyk
+  - Gunther Uhlmann
+  type: paper
+  location: Mathematical Research Letters 27 (2020), no. 6, 1801-1824; doi:10.4310/MRL.2020.v27.n6.a10; arXiv:1909.08122
+  relationship: adapts
+  author_endorsement: n/a
+  note: Extends uniqueness for semilinear elliptic equations with quadratic gradient nonlinearities to an explicit O((log(1/delta))^(-2)) L^2 stability estimate on the 3D cube Q = (0, pi)^3 for all six entries of symmetric A(x) and q(x) via second-order polarization and a 7-triple harmonic exponential design.
+- title: Stability inequality for a semilinear elliptic inverse problem
+  authors:
+  - Mourad Choulli
+  - Guanghui Hu
+  - Masahiro Yamamoto
+  type: paper
+  location: Nonlinear Differential Equations and Applications NoDEA 28 (2021), article 37; doi:10.1007/s00030-021-00704-9
+  relationship: adapts
+  author_endorsement: n/a
+  note: Related quantitative stability framework for semilinear elliptic inverse boundary problems; here extended to simultaneous matrix quadratic-gradient and scalar u^2 terms on Q = (0, pi)^3.
+completeness:
+  scope: complete
+  note: All 3 comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Formalized the complete 13-module self-contained proof stack covering Wiener-sine forward problem (Prop F), Green identity, second-order polarization, harmonic exponentials and 7-triple symmetric-matrix design, per-frequency Fourier bounds, Parseval split, and O((log(1/delta))^(-2)) stability assembly.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
+fidelity:
+  divergences: 'None between Palomar.Challenge and Palomar.Solution. Scope notes: (1) coefficients A (symmetric 3x3) and q are C^2 with tsupport in [a, pi - a]^3 and ||Delta f||_(L^2) <= M (no ellipticity assumed on A); (2) Dirichlet data are restrictions of entire harmonic functions v with ||v||_(C^3(Qbar)) <= rho_0 (not a boundary-trace norm); (3) QGDataClose assumes ||d_nu(u_1 - u_2)||_(L^2(dQ)) <= delta for all pairs of small C^2(Qbar) solutions (existence for small data is certified by Theorem 2, while uniqueness of small solutions is not formalized here); (4) constant C = 144 kappa^2 sqrt(1 + 4 M^2) with kappa = 78 pi + 1/2 is explicit while delta_0 > 0 is existential.'
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry and strictly standard axioms.
+alignment:
+  namespace: QuadGradCalderon3DChallenge
+  statements:
+  - source: O((log(1/delta))^(-2)) joint L^2(Q) logarithmic stability for symmetric matrix A and potential q (Theorem Q)
+    lean: QuadGradCalderon3DChallenge.quadratic_gradient_calderon_log_stability_3d
+    module: Palomar.Solution
+    status: proved
+    note: Direct proof from QuadGradForward3D.quadGradStabThmQ.
+  - source: Small-data forward C^2(Qbar) solvability for -Delta u + <A grad u, grad u> + q u^2 = 0 (Proposition F)
+    lean: QuadGradCalderon3DChallenge.quadratic_gradient_small_data_solvability_3d
+    module: Palomar.Solution
+    status: proved
+    note: Direct proof from QuadGradForward3D.exists_isSmallSol_C3.
+  - source: Non-vacuity witness exhibiting admissible (A, q) in C(a, M) with both A_00 != 0 and q != 0
+    lean: QuadGradCalderon3DChallenge.quadratic_gradient_class_nonvacuity_witness_3d
+    module: Palomar.Solution
+    status: proved
+    note: Constructed from QuadGradStability3D.exists_qgClass_q_ne_zero and entryOK_zero.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); 13 self-contained modules with zero upstream MathlibExt dependencies.
+related_formalizations: []
